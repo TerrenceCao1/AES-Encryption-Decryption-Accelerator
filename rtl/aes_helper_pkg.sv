@@ -43,7 +43,7 @@ package aes_helper;
                 for (int i = 1; 1 < 256; i++) begin
                     k = i[7:0];
                     if (gmul(x[7:0], k) == 8'h01)
-                        inv = k;  // Find the multiplicative inverse in O(n) time
+                        inv = k;  // Find the multiplicative inverse in O(n^2) time
                 end
             t[x] = inv ^ rotl8(inv, 1) ^ rotl8(inv, 3) ^ rotl8(inv, 4) ^ 8'h63;
         end
@@ -63,6 +63,12 @@ package aes_helper;
     function automatic state_t sub_bytes(input state_t s);
         state_t r;
         for (int i = 0; i < 16; i++) r[i] = SBOX[s[i]];
+        return r;
+    endfunction
+
+    function automatic state_t inv_sub_bytes(input state_t s);
+        state_t r;
+        for (int i = 0; i < 16; i++) r[i] = INV_SBOX[s[i]];
         return r;
     endfunction
 
@@ -122,6 +128,7 @@ package aes_helper;
         w1 = rk[95:64];
         w2 = rk[63:32];
         w3 = rk[31:0];
+
         // RotWord then SubWord, then Rcon on the top byte
         t  = {SBOX[w3[23:16]], SBOX[w3[15:8]], SBOX[w3[7:0]], SBOX[w3[31:24]]};
         t[31:24] ^= rcon;
@@ -132,6 +139,18 @@ package aes_helper;
         return {w0, w1, w2, w3};
     endfunction
 
+    // ---------------- block/state conversion ----------------
+    function automatic state_t blk2st(input block_t b);
+        state_t s;
+        for (int i = 0; i < 16; i++) s[i] = b[8*(15-i)+:8];
+        return s;
+    endfunction
+
+    function automatic block_t st2blk(input state_t s);
+        block_t b;
+        for (int i = 0; i < 16; i++) b[8*(15-i)+:8] = s[i];
+        return b;
+    endfunction
 
 
 endpackage
