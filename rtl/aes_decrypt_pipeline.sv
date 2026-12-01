@@ -3,7 +3,7 @@
 //   stage 1-9  : InvShiftRows, InvSubBytes, AddRoundKey(rk[10-n]), InvMixColumns
 //   stage 10   : InvShiftRows, InvSubBytes, AddRoundKey(rk0) 
 
-module aes_encrypt_pipeline
+module aes_decrypt_pipeline
     import aes_helper::*;
 (
     input logic   clk,
