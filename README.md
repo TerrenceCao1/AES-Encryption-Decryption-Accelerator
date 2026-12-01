@@ -10,7 +10,7 @@ This project implements the NIST FIPS 197 Advanced Encryption Standard (AES-128)
 
 ### Key Features
 * **128-bit block size & 128-bit key size** (10 transformation rounds).
-* **Unified Encryption & Decryption** using the Equivalent Inverse Cipher so both modes share a symmetrical pipeline structure.
+* **Unified Encryption & Decryption** using the Equivalent Inverse Cipher so both modes share a symmetrical pipeline structure. (If you look at the encrypt/decrypt pipelines HDL, they are almost identical)
 * **Fully Pipelined Datapath** achieving a steady-state initiation interval of `II = 1` cycle.
 * **Pipelined Key Expansion** generating and aligning round keys ($K_0$–$K_{10}$) on the fly without stalling the data path.
 * **Synthesizable SystemVerilog** with clean `valid`/`ready` handshake signals and self-checking testbenches verified against official NIST test vectors.
@@ -52,3 +52,10 @@ This project implements the NIST FIPS 197 Advanced Encryption Standard (AES-128)
                             |           -> AddRoundKey; MixColumns bypassed)
                             v
                   128-bit Cipher/Plaintext
+```
+
+## Next Steps:
+
+- UART or Ethernet front end to connect to PC and encrypt data live to and from computer.
+- Randomized Testbench against a software reference.
+- Adding more pipeline stages (within each round rather than just one stage per round).
