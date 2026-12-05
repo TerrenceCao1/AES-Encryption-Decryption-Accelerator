@@ -11,9 +11,9 @@ module aes_top
     input logic clk,
     input logic rst_n,
 
-    input logic   key_load,
-    input block_t key_in,
-    input logic   key_ready,
+    input  logic   key_load,
+    input  block_t key_in,
+    output logic   key_ready,
 
     input logic   in_valid,
     input logic   in_decrypt,
