@@ -21,7 +21,7 @@ package aes_helper;
         p  = 8'h00;
         aa = a;
         bb = b;
-        for (int i = 0; i < 8; i++) begin  // shift and add each instance of b[i] * a.
+        for (int i = 0; i < 8; i = i + 1) begin  // shift and add each instance of b[i] * a.
             if (bb[0]) p ^= aa;  // in GF(2^8), add = xor.
             aa = xtime(aa);
             bb = bb >> 1;
@@ -34,18 +34,26 @@ package aes_helper;
     endfunction
 
     // ---------------- S-box tables, computed in GF(2^8) ----------------
+    /*
+     * make_sbox(): Makes the sub-box for the SubBytes step
+     * The substitution box is derived from the multiplicative inverse 
+     * in GF(2^8).
+     *
+     *
+     *
+     * */
     function automatic sbox_t make_sbox();
         sbox_t t;
         byte_t inv, k;
         for (int x = 0; x < 256; x++) begin
             inv = 8'h00;
             if (x != 0)
-                for (int i = 1; 1 < 256; i++) begin
+                for (int i = 1; i < 256; i++) begin
                     k = i[7:0];
                     if (gmul(x[7:0], k) == 8'h01)
                         inv = k;  // Find the multiplicative inverse in O(n^2) time
                 end
-            t[x] = inv ^ rotl8(inv, 1) ^ rotl8(inv, 3) ^ rotl8(inv, 4) ^ 8'h63;
+            t[x] = inv ^ rotl8(inv, 1) ^ rotl8(inv, 2) ^ rotl8(inv, 3) ^ rotl8(inv, 4) ^ 8'h63;
         end
         return t;
     endfunction
