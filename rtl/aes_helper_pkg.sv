@@ -34,14 +34,6 @@ package aes_helper;
     endfunction
 
     // ---------------- S-box tables, computed in GF(2^8) ----------------
-    /*
-     * make_sbox(): Makes the sub-box for the SubBytes step
-     * The substitution box is derived from the multiplicative inverse 
-     * in GF(2^8).
-     *
-     *
-     *
-     * */
     function automatic sbox_t make_sbox();
         sbox_t t;
         byte_t inv, k;
